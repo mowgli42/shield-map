@@ -99,6 +99,8 @@ Adapted from [Ansh Nanda](https://x.com/anshnanda/status/2101627891721371971) an
 
 ## Relationship to ponytail and the repo-health-loop
 
+During prototype, personal **mowgli42** work lives on **Cursor Origin** (Origin-native, not an inbound GitHub mirror). On ponytail swap, every committed Origin ref and the required graham-bell artifacts must be on GitHub `mowgli42/<name>` at the same SHAs before GitHub is source of truth (`SUCCESS_CRITERIA.md` §10).
+
 - Use **graham-bell** while the system is still a learning prototype and the goal is understanding + a validated demo.
 - The **repo-health-loop** applies an age-based rule: graham-bell for repositories less than 30 days old, ponytail for those 30 days or older.
 - Outside the health loop, switch to **ponytail** (or normal mode) for cleanup and any later productionization pass.
