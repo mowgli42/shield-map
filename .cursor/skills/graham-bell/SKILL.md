@@ -9,4 +9,4 @@ description: >-
 
 # Graham Bell
 
-Learning posture; close with artifacts in `pack/graham-bell-artifacts.json`. Verify: `python3 scripts/check-graham-bell-slice.py .`. Personal mowgli42 Origin-native work stays on Cursor Origin until ponytail swap copies every ref SHA + artifacts to GitHub (`SUCCESS_CRITERIA.md` §10). Exit on `ponytail mode` / `stop graham-bell`.
+Learning posture; close with artifacts in `pack/graham-bell-artifacts.json`. Verify: `python3 scripts/check-graham-bell-slice.py .`. Personal mowgli42 Origin-native work stays on Cursor Origin until ponytail swap copies every ref SHA + artifacts to GitHub (see [SUCCESS_CRITERIA §10](https://github.com/mowgli42/repo-health-loop/blob/main/SUCCESS_CRITERIA.md#10-prototype-forge-origin-and-ponytail-swap-github)). Exit on `ponytail mode` / `stop graham-bell`.

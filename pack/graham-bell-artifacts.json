@@ -1,0 +1,18 @@
+{
+  "required_for_closed_slice": [
+    "demo_command_doc",
+    "remote_or_static_demo_surface",
+    "screenshot_walkthrough",
+    "sample_logs",
+    "e2e_or_demo_harness_with_artifact",
+    "openspec_plus_gherkin_validated_vs_aspirational",
+    "beads_production_roadmap"
+  ],
+  "marker_files": {
+    "demo_command_doc": ["DEMO.md"],
+    "screenshot_walkthrough": ["docs/demo/", "screenshots/"],
+    "sample_logs": ["docs/demo/", "sample-logs/", "docs/sample-logs/"],
+    "openspec": ["openspec/", "specs/", "docs/openspec/"],
+    "gherkin": ["*.feature", "features/", "e2e/"]
+  }
+}

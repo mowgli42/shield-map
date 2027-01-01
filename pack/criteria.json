@@ -1,0 +1,73 @@
+{
+  "readme_ux": {
+    "required_section_order": [
+      "summary",
+      "screenshot",
+      "architecture",
+      "sequence",
+      "remaining"
+    ],
+    "heading_patterns": {
+      "summary": "(?i)^(#{1,3}\\s*)?(summary|overview|what (this|it) (is|does)|about)\\b",
+      "screenshot": "(?i)^(#{1,3}\\s*)?(screenshot|screenshots|ui|demo images?)\\b",
+      "architecture": "(?i)^(#{1,3}\\s*)?(architecture|system design|design)\\b",
+      "sequence": "(?i)^(#{1,3}\\s*)?(sequence|flows?|primary flow)\\b",
+      "remaining": "(?i)^(#{1,3}\\s*)?(remaining|planned|roadmap|future)\\b"
+    }
+  },
+  "agents_md": {
+    "max_lines": 150,
+    "required_headings": ["Commands"],
+    "forbidden_placeholders": ["<exact command>", "<repo-name>", "<One sentence"],
+    "must_not_duplicate_files": [
+      ".cursor/rules/ponytail.mdc",
+      "SUCCESS_CRITERIA.md"
+    ]
+  },
+  "secrets": {
+    "statuses": ["clean", "leaked", "history-only"],
+    "blocked_basenames": [
+      "*-key.pem",
+      "*.key",
+      "id_rsa",
+      "id_dsa",
+      "id_ecdsa",
+      "id_ed25519"
+    ],
+    "blocked_header_regex": "BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY",
+    "required_target_files": [
+      "scripts/scan-secrets.sh",
+      ".github/workflows/secrets.yml"
+    ]
+  },
+  "stack_preference": {
+    "frontend": "Svelte",
+    "backend": "FastAPI",
+    "data": ["SQLite", "Redis"],
+    "observability": "structured logging / OpenTelemetry-friendly"
+  },
+  "age_posture": {
+    "graham_bell_max_days": 29,
+    "ponytail_min_days": 30
+  },
+  "issue_template_required_sections": [
+    "Gap",
+    "Evidence",
+    "Success Criterion Violated",
+    "Suggested Fix",
+    "Priority"
+  ],
+  "fix_lane": {
+    "one_issue_one_pr": true,
+    "pr_must_close_issue": true,
+    "ready_for_review_not_draft": true
+  },
+  "prototype_forge": {
+    "graham_bell_forge": "cursor_origin",
+    "ponytail_forge": "github",
+    "swap_requires_same_shas": true,
+    "incomplete_swap_priority": "Medium",
+    "secrets_never_copy": true
+  }
+}
+
