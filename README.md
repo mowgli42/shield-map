@@ -210,6 +210,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q
+pytest -q --gherkin-terminal-reporter tests/bdd -m ci   # Gherkin @ci scenarios
 ```
 
 | Feature | Happy paths |

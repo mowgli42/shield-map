@@ -4,6 +4,7 @@ Feature: Library API analyze and generate_local_only
   stdout. Aligns with `fw_audit.api` and `docs/INTEGRATION.md`.
   Covered by `tests/test_api.py`.
 
+  @ci
   Scenario: analyze returns structured listeners without writing artifacts
     Given fixture export "tests/fixtures/ss-linux.txt"
     When the consumer calls `analyze(<fixture>)`
