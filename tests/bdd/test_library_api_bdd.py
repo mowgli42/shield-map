@@ -8,6 +8,8 @@ from pytest_bdd import given, parsers, scenario, then, when
 from fw_audit import analyze
 from fw_audit.api import AnalyzeResult
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 pytestmark = pytest.mark.ci
 
 @scenario(
@@ -25,11 +27,13 @@ def context():
 
 @given(parsers.parse('fixture export "{path}"'))
 def fixture_export(context, path):
-    context["fixture"] = Path(path)
+    context["fixture"] = (REPO_ROOT / path).resolve()
 
 
 @when("the consumer calls `analyze(<fixture>)`")
-def call_analyze(context):
+def call_analyze(context, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    context["output_dir"] = tmp_path
     context["result"] = analyze(context["fixture"])
 
 
@@ -50,5 +54,5 @@ def check_to_dict(context):
 
 
 @then("no files are written under the caller's output directory")
-def no_output_files(tmp_path):
-    assert list(tmp_path.iterdir()) == []
+def no_output_files(context):
+    assert list(context["output_dir"].iterdir()) == []
